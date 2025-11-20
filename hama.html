@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>List Penyakit Tanaman - Interaktif</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url(img/backrgound2.jpg) no-repeat center center fixed;
+      background-size: cover;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    }
+    h1 {
+      text-align: center;
+      color: #304ffe;
+      margin-bottom: 20px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #bdbdbd;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .card {
+      background: #f6f7ff;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      border-left: 6px solid #304ffe;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: scale(1.02);
+      background: #eef0ff;
+    }
+    .judul {
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .tanaman {
+      color: #424242;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .deskripsi {
+      display: none;
+      margin-top: 10px;
+      font-size: 15px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div style="text-align: center; margin-top: 15px;">
+    <button onclick="history.back()" style="
+        padding: 12px 22px;
+        font-size: 16px;
+        background-color: #8bc34a;
+        color: black;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    ">
+        ⬅ Kembali
+    </button>
+</div>
+
+
+
+  <h2 style="text-align:center; margin-top:25px; color:#1a237e;">Anggota Kelompok</h2>
+
+
+<div class="card">
+  <div class="judul">1. Leonardo Ken Luntungan</div>
+  <div class="tanaman">NIM: 250311080026</div>
+</div>
+
+<div class="card">
+  <div class="judul">2. Evans Farel Irael</div>
+  <div class="tanaman">NIM: 250311080025</div>
+</div>
+
+<div class="card">
+  <div class="judul">3. Amar Edi Desman</div>
+  <div class="tanaman">NIM: 250311080027</div>
+</div>
+
+<div class="card">
+  <div class="judul">4. Yosia Engelbert Sirey Wurangian</div>
+  <div class="tanaman">NIM: 250311080024</div>
+</div>
+
+<div class="card" style="border-left: 6px solid #b71c1c;">
+  <div class="judul">5. Rafa Abdul Fatah</div>
+  <div class="tanaman">NIM: 250311080028</div>
+  <div class="tanaman" style="color:#b71c1c; font-weight:bold;">
+    *Catatan: Tidak ada partisipasi
+  </div>
+</div>
+
+
+
+  
+  <div class="container">
+    <h1>List Penyakit Tanaman (Interaktif)</h1>
+
+    <div class="search-box">
+      <input id="search" type="text" placeholder="Cari penyakit atau tanaman..." onkeyup="filterList()" />
+    </div>
+
+    <div id="list-container"></div>
+  </div>
+
+
+
+<!-- Tombol Informasi -->
+<div style="text-align:center; margin-bottom:15px;">
+  <button onclick="toggleInfo()" style="
+      padding: 12px 22px;
+      font-size: 16px;
+      background-color: #2196f3;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+  ">
+    ℹ Informasi
+  </button>
+</div>
+
+  <!-- Kotak Informasi -->
+  <div id="info-box" style="
+      display:none;
+      max-width:850px;
+      margin:auto;
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+      font-size:16px;
+      line-height:1.5;
+  ">
+    <b>Informasi:</b>  
+    Terima Kasih Banyak Kepada FACHREIZY EKA PUTRA BATALIPU dengan NIM 250311080033 dari KELOMPOK 6.
+    Atas pastisipasinya dalam pembuatan halaman website ini.
+    Keep Growing & Stay Classy!
+  </div>
+  <script>
+    const data = [
+      {
+        nama: "Bud Rot (Busuk Pucuk)",
+        tanaman: "Kelapa",
+        desk: "Bud rot adalah penyakit paling mematikan pada tanaman kelapa. Penyakit ini menyerang pucuk atau titik tumbuh—bagian terpenting yang menentukan pertumbuhan pohon. Jika pucuk rusak parah, pohon bisa mati karena tidak dapat membentuk daun baru."
+      },
+      {
+        nama: "Stem Bleeding (Pendarahan Batang)",
+        tanaman: "Kelapa",
+        desk: "Stem bleeding adalah penyakit pada kelapa yang ditandai dengan keluarnya cairan gelap seperti getah hitam dari batang. Cairan ini terlihat seperti “darah”, sehingga disebut bleeding. Penyakit ini dapat menghambat pertumbuhan dan menyebabkan pohon melemah atau mati jika tidak dikendalikan."
+      },
+      {
+        nama: "Leaf Spot (Bercak Daun)",
+        tanaman: "Kelapa",
+        desk: "Leaf spot adalah penyakit pada kelapa yang menyebabkan bercak-bercak pada daun, biasanya berwarna coklat, kuning, atau abu-abu. Penyakit ini umumnya tidak mematikan, tetapi dapat mengurangi luas daun hijau sehingga menghambat fotosintesis dan menurunkan produktivitas kelapa."
+      },
+      {
+        nama: "Ganoderma Butt Rot",
+        tanaman: "Kelapa",
+        desk: "Ganoderma butt rot adalah penyakit serius pada kelapa yang menyerang pangkal batang dan akar. Penyakit ini menyebabkan jaringan kayu membusuk, sehingga pohon menjadi lemah dan akhirnya mudah tumbang. Penyakit ini termasuk penyakit paling merusak pada kelapa dan kelapa sawit."
+      },
+      {
+        nama: "Lethal Yellowing",
+        tanaman: "Kelapa",
+        desk: "Lethal yellowing adalah penyakit sangat mematikan pada kelapa yang menyebabkan penguningan cepat dan kematian seluruh pohon. Penyakit ini menyerang jaringan pembuluh sehingga aliran nutrisi dan air terhambat."
+      },
+      {
+        nama: "Hawar Daun Bakteri (HDB / Kresek)",
+        tanaman: "Padi",
+        desk: "Hawar Daun Bakteri (sering disebut HDB atau kresek) adalah penyakit sangat merusak pada tanaman padi. Penyakit ini menyerang daun, menyebabkan tanaman layu, menguning, bahkan mati, sehingga produksi padi dapat turun drastis."
+      },
+      {
+        nama: "Blast (Penyakit Blas)",
+        tanaman: "Padi",
+        desk: "Penyakit blas adalah salah satu penyakit paling merusak pada tanaman padi. Penyakit ini menyerang daun, batang, ruas, dan leher malai, sehingga dapat menyebabkan gagal panen. Pada serangan berat, pertanaman bisa rusak lebih dari 50%."
+      },
+      {
+        nama: "Tungro",
+        tanaman: "Padi",
+        desk: "Tungro adalah penyakit virus paling merugikan pada tanaman padi di Asia, termasuk Indonesia. Penyakit ini menyebabkan tanaman menguning, kerdil, dan gagal membentuk malai, sehingga produktivitas padi dapat turun hingga 70% atau lebih pada serangan berat."
+      },
+      {
+        nama: "Bercak Coklat",
+        tanaman: "Padi",
+        desk: "Bercak coklat adalah penyakit penting pada padi yang menyerang daun, malai, dan biji, menyebabkan munculnya bercak coklat kecil hingga besar. Penyakit ini dapat menyebabkan penurunan hasil panen, terutama pada kondisi tanaman yang kurang nutrisi."
+      },
+      {
+        nama: "Hawar Pelepah Daun",
+        tanaman: "Padi",
+        desk: "Hawar pelepah daun adalah penyakit penting pada tanaman padi yang menyerang bagian pelepah daun (sheath) serta daun bagian bawah. Penyakit ini dapat menyebar cepat dan menyebabkan penurunan hasil panen yang signifikan, terutama pada kondisi lembap dan tanaman rimbun."
+      }
+    ];
+
+    const container = document.getElementById("list-container");
+
+    function tampilkanList() {
+      container.innerHTML = "";
+      data.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="judul">${item.nama}</div>
+          <div class="tanaman">Tanaman: ${item.tanaman}</div>
+          <div class="deskripsi" id="desk-${index}">${item.desk}</div>
+        `;
+        card.onclick = () => {
+          const d = document.getElementById(`desk-${index}`);
+          d.style.display = d.style.display === "block" ? "none" : "block";
+        };
+        container.appendChild(card);
+      });
+    }
+
+    function filterList() {
+      const q = document.getElementById("search").value.toLowerCase();
+      const filtered = data.filter(item =>
+        item.nama.toLowerCase().includes(q) ||
+        item.tanaman.toLowerCase().includes(q)
+      );
+
+      container.innerHTML = "";
+      filtered.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="judul">${item.nama}</div>
+          <div class="tanaman">Tanaman: ${item.tanaman}</div>
+          <div class="deskripsi">${item.desk}</div>
+        `;
+        card.onclick = function (){
+          const desc = this.querySelector('.deskripsi');
+          desc.style.display = desc.style.display === "block" ? "none" : "block";
+        }
+        container.appendChild(card);
+      });
+    }
+
+    tampilkanList();
+
+
+  function toggleInfo() {
+    const box = document.getElementById("info-box");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+  }
+
+
+
+
+  </script>
+</body>
+</html>
